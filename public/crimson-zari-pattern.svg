@@ -1,0 +1,40 @@
+<svg width="400" height="400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="silkGlow" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#9E1B2D" stop-opacity="1"/>
+      <stop offset="50%" stop-color="#801424" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#550A16" stop-opacity="1"/>
+    </radialGradient>
+
+    <pattern id="crimsonZariJaal" width="36" height="36" patternUnits="userSpaceOnUse">
+      <!-- Diamond grid outer border -->
+      <polygon points="18,1 35,18 18,35 1,18" fill="none" stroke="#D4A359" stroke-width="0.9" opacity="0.85"/>
+      <polygon points="18,4 32,18 18,32 4,18" fill="none" stroke="#ECC880" stroke-width="0.5" opacity="0.6"/>
+      
+      <!-- Intersecting corner dots connecting the lattice -->
+      <circle cx="18" cy="1" r="1.2" fill="#F8E5BA"/>
+      <circle cx="35" cy="18" r="1.2" fill="#F8E5BA"/>
+      <circle cx="18" cy="35" r="1.2" fill="#F8E5BA"/>
+      <circle cx="1" cy="18" r="1.2" fill="#F8E5BA"/>
+
+      <!-- Center motif: Traditional Indian 4-petal Zari Butta -->
+      <circle cx="18" cy="18" r="1.8" fill="#ECC880"/>
+      <path d="M18,11 C16.8,13.5 16.8,15.5 18,18 C19.2,15.5 19.2,13.5 18,11 Z" fill="#F8E5BA" opacity="0.95"/>
+      <path d="M18,25 C16.8,22.5 16.8,20.5 18,18 C19.2,20.5 19.2,22.5 18,25 Z" fill="#F8E5BA" opacity="0.95"/>
+      <path d="M11,18 C13.5,16.8 15.5,16.8 18,18 C15.5,19.2 13.5,19.2 11,18 Z" fill="#F8E5BA" opacity="0.95"/>
+      <path d="M25,18 C22.5,16.8 20.5,16.8 18,18 C20.5,19.2 22.5,19.2 25,18 Z" fill="#F8E5BA" opacity="0.95"/>
+
+      <!-- Corner corner dots inside diamond -->
+      <circle cx="12.5" cy="12.5" r="0.9" fill="#D4A359" opacity="0.85"/>
+      <circle cx="23.5" cy="12.5" r="0.9" fill="#D4A359" opacity="0.85"/>
+      <circle cx="12.5" cy="23.5" r="0.9" fill="#D4A359" opacity="0.85"/>
+      <circle cx="23.5" cy="23.5" r="0.9" fill="#D4A359" opacity="0.85"/>
+    </pattern>
+  </defs>
+
+  <!-- Crimson silk background with rich gradient -->
+  <rect width="100%" height="100%" fill="url(#silkGlow)"/>
+
+  <!-- Overlay Zari Jaal Pattern -->
+  <rect width="100%" height="100%" fill="url(#crimsonZariJaal)"/>
+</svg>
