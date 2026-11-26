@@ -5,10 +5,28 @@ import {
   Feather, 
   ArrowRight,
   Clock,
-  Compass
+  Compass,
+  Sparkles,
+  MapPin,
+  Eye,
+  Target,
+  Crown
 } from "lucide-react";
 
 export default function AboutUs({ onNavigatePage }) {
+  const SAREE_COLLECTIONS = [
+    "Kanchipuram Pure Silk Sarees",
+    "Kanchipuram Premium Semi-Silk Sarees",
+    "Banana Silk Sarees",
+    "Kanchi Cotton Sarees",
+    "Pure Cotton Sarees",
+    "Fancy Sarees",
+    "Organza Sarees",
+    "Tissue Sarees",
+    "Linen Cotton Sarees",
+    "Bridal Sarees",
+    "Customised Sarees"
+  ];
   const HERITAGE_CLUSTERS = [
     {
       region: "Kerala (Balaramapuram & Chendamangalam)",
@@ -122,6 +140,117 @@ export default function AboutUs({ onNavigatePage }) {
           >
             Founded over five decades ago in the historic handloom sanctuaries of Balaramapuram, Swazthi Handlooms was born to safeguard India’s sacred textile heritage from the encroachment of industrial mechanization.
           </motion.p>
+        </section>
+
+        {/* 1B. ROOTED IN TRADITION. WOVEN WITH ELEGANCE. */}
+        <section className="relative rounded-3xl bg-[#2D0715] border border-[#C5A15A]/50 p-8 sm:p-12 lg:p-14 shadow-2xl overflow-hidden max-w-5xl mx-auto text-center space-y-6">
+          <div className="flex items-center justify-center gap-3">
+            <div className="w-2 h-2 rotate-45 bg-[#C5A15A]" />
+            <span className="text-xs uppercase tracking-[0.25em] text-[#C5A15A] font-bold font-sans">
+              TIRUR, KERALA
+            </span>
+            <div className="w-2 h-2 rotate-45 bg-[#C5A15A]" />
+          </div>
+
+          <h2 className="font-heading text-3xl sm:text-5xl font-bold text-[#F8F3E9] leading-tight">
+            Rooted in Tradition.{" "}
+            <span className="gold-gradient-text italic font-serif">Woven with Elegance.</span>
+          </h2>
+
+          <p className="text-sm sm:text-base text-[#E9DDC9]/85 font-sans leading-relaxed font-light max-w-3xl mx-auto">
+            Swazthi Handlooms is a destination for exquisite sarees and traditional Indian fashion, located in Tirur, Kerala. We celebrate the rich heritage of Indian handlooms through beautiful fabrics, intricate designs, vibrant colours, and timeless craftsmanship.
+          </p>
+
+          <p className="text-sm sm:text-base text-[#E9DDC9]/85 font-sans leading-relaxed font-light max-w-3xl mx-auto">
+            From luxurious Kanchipuram pure silk to lightweight cotton and elegant contemporary sarees, our collections are thoughtfully curated for every woman and every occasion.
+          </p>
+        </section>
+
+        {/* 1C. OUR COLLECTIONS & BRIDAL / CUSTOMISED SAREES */}
+        <section className="space-y-10">
+          <div className="text-center max-w-3xl mx-auto space-y-3">
+            <span className="text-xs uppercase tracking-[0.25em] text-[#C5A15A] font-bold block">
+              CURATED WEAVES
+            </span>
+            <h2 className="font-heading text-3xl sm:text-5xl font-bold text-[#F8F3E9]">
+              Our Collections
+            </h2>
+            <p className="text-sm sm:text-base text-[#E9DDC9]/80 font-sans">
+              Discover a beautiful selection of traditional and contemporary sarees:
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-5xl mx-auto">
+            {SAREE_COLLECTIONS.map((item, idx) => (
+              <motion.div
+                key={item}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.35, delay: idx * 0.04 }}
+                className="flex items-center gap-3 px-5 py-4 rounded-2xl bg-[#2D0715] border border-[#C5A15A]/35 hover:border-[#E8D7A7] transition-colors shadow-lg"
+              >
+                <Sparkles className="w-4 h-4 text-[#C5A15A] shrink-0" />
+                <span className="text-sm font-medium text-[#F8F3E9] font-sans">
+                  {item}
+                </span>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Bridal & Customised Sarees */}
+          <div className="max-w-5xl mx-auto rounded-3xl bg-gradient-to-br from-[#3B0C23] to-[#240610] border border-[#C5A15A]/50 p-8 sm:p-10 shadow-2xl flex flex-col md:flex-row items-start md:items-center gap-6">
+            <div className="w-14 h-14 rounded-full bg-[#541B27] border border-[#C5A15A] flex items-center justify-center text-[#C5A15A] shrink-0">
+              <Crown className="w-7 h-7" />
+            </div>
+            <div className="space-y-2">
+              <h3 className="font-heading text-2xl sm:text-3xl font-bold text-[#E8D7A7]">
+                Bridal &amp; Customised Sarees
+              </h3>
+              <p className="text-sm sm:text-base text-[#E9DDC9]/85 font-sans leading-relaxed font-light">
+                Make your special moments unforgettable with our elegant bridal saree collections. We also offer customised sarees tailored to your individual preferences, bringing your unique style and vision to life.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* 1D. OUR VISION & OUR MISSION */}
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="rounded-3xl bg-[#2D0715] border border-[#C5A15A]/45 p-8 shadow-xl space-y-4"
+          >
+            <div className="w-12 h-12 rounded-full bg-[#541B27] border border-[#C5A15A] flex items-center justify-center text-[#C5A15A]">
+              <Eye className="w-6 h-6" />
+            </div>
+            <h3 className="font-heading text-2xl font-bold text-[#E8D7A7]">
+              Our Vision
+            </h3>
+            <p className="text-sm sm:text-base text-[#E9DDC9]/85 font-sans leading-relaxed font-light">
+              To celebrate India&apos;s rich textile heritage while bringing traditional elegance and contemporary fashion together.
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="rounded-3xl bg-[#2D0715] border border-[#C5A15A]/45 p-8 shadow-xl space-y-4"
+          >
+            <div className="w-12 h-12 rounded-full bg-[#541B27] border border-[#C5A15A] flex items-center justify-center text-[#C5A15A]">
+              <Target className="w-6 h-6" />
+            </div>
+            <h3 className="font-heading text-2xl font-bold text-[#E8D7A7]">
+              Our Mission
+            </h3>
+            <p className="text-sm sm:text-base text-[#E9DDC9]/85 font-sans leading-relaxed font-light">
+              To offer beautiful sarees that reflect quality, comfort, individuality, and timeless elegance for every occasion.
+            </p>
+          </motion.div>
         </section>
 
         {/* 2. BRAND STORY: Our Sacred Odyssey (Centered Editorial Card) */}
@@ -264,7 +393,44 @@ export default function AboutUs({ onNavigatePage }) {
           </div>
         </section>
 
-        {/* 5. CALL TO ACTION BRIDGE */}
+        {/* 5. VISIT OUR STORE */}
+        <section className="max-w-4xl mx-auto rounded-3xl bg-[#2D0715] border-2 border-[#C5A15A]/50 p-8 sm:p-12 shadow-2xl text-center space-y-5">
+          <div className="w-12 h-12 mx-auto rounded-full bg-[#541B27] border border-[#C5A15A] flex items-center justify-center text-[#C5A15A]">
+            <MapPin className="w-6 h-6" />
+          </div>
+
+          <div className="space-y-2">
+            <span className="text-xs uppercase tracking-[0.25em] text-[#C5A15A] font-bold block">
+              WELCOME TO SWAZTHI
+            </span>
+            <h2 className="font-heading text-3xl sm:text-4xl font-bold text-[#F8F3E9]">
+              Visit Our Store
+            </h2>
+          </div>
+
+          <p className="text-sm sm:text-base text-[#E9DDC9]/85 font-sans font-light max-w-xl mx-auto">
+            Experience the beauty of traditional and contemporary sarees at Swazthi Handlooms.
+          </p>
+
+          <div className="pt-2 space-y-1">
+            <p className="font-heading text-lg sm:text-xl font-bold text-[#E8D7A7]">
+              Swazthi Handlooms
+            </p>
+            <p className="text-sm sm:text-base text-[#E9DDC9]/85 font-sans">
+              R.R. Plaza, Opposite Sabka Restaurant,
+              <br />
+              Ring Road, Tirur, Malappuram, Kerala.
+            </p>
+          </div>
+
+          <div className="pt-4 border-t border-[#C5A15A]/25">
+            <p className="font-heading text-base sm:text-lg font-semibold tracking-wide gold-gradient-text italic font-serif">
+              Every Weave. Every Occasion. Every Woman.
+            </p>
+          </div>
+        </section>
+
+        {/* 6. CALL TO ACTION BRIDGE */}
         <section className="text-center py-6">
           <div className="inline-flex flex-col sm:flex-row items-center gap-4">
             <button
