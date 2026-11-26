@@ -1,27 +1,7 @@
-import { useState } from "react";
-import { 
-  Mail, 
-  Phone, 
-  MapPin, 
-  CheckCircle2, 
-  Send
-} from "lucide-react";
+import { Phone, MapPin } from "lucide-react";
+import { contact } from "../data/contact";
 
 export default function Footer({ onSelectCollection, onNavigatePage }) {
-  const [newsletterEmail, setNewsletterEmail] = useState("");
-  const [isSubscribed, setIsSubscribed] = useState(false);
-
-  const handleSubscribe = (e) => {
-    e.preventDefault();
-    if (newsletterEmail && newsletterEmail.includes("@")) {
-      setIsSubscribed(true);
-      setNewsletterEmail("");
-      setTimeout(() => {
-        setIsSubscribed(false);
-      }, 5000);
-    }
-  };
-
   const handleFooterNav = (categoryKey) => {
     if (onSelectCollection) {
       onSelectCollection(categoryKey);
@@ -42,7 +22,7 @@ export default function Footer({ onSelectCollection, onNavigatePage }) {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 text-left">
           
           {/* Brand Info & Mission (Col 1-4) */}
-          <div className="lg:col-span-4 space-y-4">
+          <div className="lg:col-span-5 space-y-4">
             <div className="flex items-center gap-3">
               <img
                 src="/logo.png"
@@ -69,7 +49,7 @@ export default function Footer({ onSelectCollection, onNavigatePage }) {
               </span>
               <div className="flex items-center space-x-3">
                 <a
-                  href="https://instagram.com"
+                  href={contact.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Instagram"
@@ -81,19 +61,7 @@ export default function Footer({ onSelectCollection, onNavigatePage }) {
                 </a>
                 
                 <a
-                  href="https://facebook.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Facebook"
-                  className="w-8 h-8 rounded-full bg-[#541B27] border border-[#C5A15A]/40 flex items-center justify-center text-[#E8D7A7] hover:text-white hover:border-[#C5A15A] transition-colors"
-                >
-                  <svg className="w-3.5 h-3.5 fill-currentColor" viewBox="0 0 24 24">
-                    <path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.374 14.5 5 15.688 5H18V0h-3.808C10.597 0 9 1.583 9 4.615V8z"/>
-                  </svg>
-                </a>
-
-                <a
-                  href="https://wa.me/914712894400"
+                  href={contact.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="WhatsApp Concierge"
@@ -107,8 +75,8 @@ export default function Footer({ onSelectCollection, onNavigatePage }) {
             </div>
           </div>
 
-          {/* Quick Links: Shop Collections (Col 5-6) */}
-          <div className="lg:col-span-2 space-y-3">
+          {/* Quick Links: Shop Collections */}
+          <div className="lg:col-span-3 space-y-3">
             <h4 className="text-xs uppercase tracking-[0.2em] font-bold text-[#C5A15A] border-b border-[#C5A15A]/20 pb-2">
               Shop Collections
             </h4>
@@ -156,101 +124,19 @@ export default function Footer({ onSelectCollection, onNavigatePage }) {
             </ul>
           </div>
 
-          {/* Quick Links: Heritage & Service (Col 7-9) */}
-          <div className="lg:col-span-3 space-y-3">
+          <div className="lg:col-span-4 space-y-3">
             <h4 className="text-xs uppercase tracking-[0.2em] font-bold text-[#C5A15A] border-b border-[#C5A15A]/20 pb-2">
-              Heritage & Service
+              Contact Swazthi Handlooms
             </h4>
-            <ul className="space-y-2 text-xs text-[#E9DDC9]/80 font-sans">
-              <li>
-                <button
-                  onClick={() => onNavigatePage && onNavigatePage("about")}
-                  className="hover:text-[#C5A15A] transition-colors text-left cursor-pointer"
-                >
-                  The Weavers of Balaramapuram
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onNavigatePage && onNavigatePage("about")}
-                  className="hover:text-[#C5A15A] transition-colors text-left cursor-pointer"
-                >
-                  Silk Mark & GI Tag Authenticity
-                </button>
-              </li>
-              <li>
-                <span className="hover:text-[#C5A15A] transition-colors cursor-pointer">
-                  Pure Zari Metallurgy Testing
-                </span>
-              </li>
-              <li>
-                <span className="hover:text-[#C5A15A] transition-colors cursor-pointer">
-                  Saree Care & Muslin Wrapping Guide
-                </span>
-              </li>
-              <li>
-                <span className="hover:text-[#C5A15A] transition-colors cursor-pointer">
-                  Complimentary Insured Shipping
-                </span>
-              </li>
-              <li>
-                <span className="hover:text-[#C5A15A] transition-colors cursor-pointer">
-                  7-Day Return & Exchange Policy
-                </span>
-              </li>
-            </ul>
-          </div>
-
-          {/* Newsletter Subscription & Contact (Col 10-12) */}
-          <div className="lg:col-span-3 space-y-3">
-            <h4 className="text-xs uppercase tracking-[0.2em] font-bold text-[#C5A15A] border-b border-[#C5A15A]/20 pb-2">
-              Atelier Newsletter
-            </h4>
-            
-            <p className="text-xs text-[#E9DDC9]/80 leading-relaxed font-sans">
-              Subscribe for private invitations to limited loom releases and trousseau previews.
-            </p>
-
-            <form onSubmit={handleSubscribe} className="space-y-2">
-              <div className="relative">
-                <input
-                  type="email"
-                  placeholder="Enter your email address"
-                  value={newsletterEmail}
-                  onChange={(e) => setNewsletterEmail(e.target.value)}
-                  required
-                  className="w-full bg-[#541B27] border border-[#C5A15A]/60 rounded-sm py-2 pl-3 pr-9 text-xs text-[#F8F3E9] placeholder-[#E9DDC9]/40 focus:outline-none focus:border-[#E8D7A7]"
-                />
-                <button
-                  type="submit"
-                  aria-label="Subscribe"
-                  className="absolute right-1 top-1 bottom-1 px-2.5 bg-[#C5A15A] hover:bg-[#E8D7A7] text-[#541B27] rounded-sm flex items-center justify-center transition-colors cursor-pointer"
-                >
-                  <Send className="w-3.5 h-3.5" />
-                </button>
-              </div>
-
-              {isSubscribed && (
-                <div className="flex items-center gap-1.5 text-xs text-[#E8D7A7] bg-[#541B27] p-2 rounded border border-[#C5A15A]/40">
-                  <CheckCircle2 className="w-4 h-4 text-[#C5A15A]" />
-                  <span>Welcome to the Swazthi Atelier family.</span>
-                </div>
-              )}
-            </form>
-
-            <div className="pt-2 space-y-1.5 text-xs text-[#E9DDC9]/75 font-sans">
-              <div className="flex items-center gap-2">
-                <MapPin className="w-3.5 h-3.5 text-[#C5A15A] shrink-0" />
-                <span>Palace Road, Trivandrum & Kochi, Kerala</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Phone className="w-3.5 h-3.5 text-[#C5A15A] shrink-0" />
-                <span>+91 (0) 471 289 4400</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Mail className="w-3.5 h-3.5 text-[#C5A15A] shrink-0" />
-                <span>concierge@swazthihandlooms.com</span>
-              </div>
+            <div className="space-y-3 text-sm text-[#E9DDC9]/85 font-sans">
+              <a href={contact.mapsUrl} target="_blank" rel="noopener noreferrer" className="flex items-start gap-2 hover:text-white">
+                <MapPin className="w-4 h-4 mt-0.5 text-[#C5A15A] shrink-0" />
+                <span>{contact.address}</span>
+              </a>
+              <a href={contact.phoneHref} className="flex items-center gap-2 hover:text-white">
+                <Phone className="w-4 h-4 text-[#C5A15A] shrink-0" />
+                <span>{contact.phone}</span>
+              </a>
             </div>
           </div>
 

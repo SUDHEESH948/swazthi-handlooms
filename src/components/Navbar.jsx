@@ -1,13 +1,7 @@
+import { whatsappEnquiryUrl } from "../data/contact";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { 
-  Menu, 
-  X, 
-  ShoppingBag, 
-  Heart, 
-  Sparkles, 
-  Phone
-} from "lucide-react";
+import { Menu, X, ShoppingBag, Heart, Sparkles, Phone } from "lucide-react";
 
 export default function Navbar({
   currentPage = "home",
@@ -15,7 +9,7 @@ export default function Navbar({
   cartCount = 0,
   wishlistCount = 0,
   onOpenCart,
-  onOpenWishlist
+  onOpenWishlist,
 }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -44,7 +38,7 @@ export default function Navbar({
     { id: "home", label: "Home", num: "01" },
     { id: "about", label: "About Us", num: "02" },
     { id: "collection", label: "Saree Collection", num: "03" },
-    { id: "contact", label: "Contact Us", num: "04" }
+    { id: "contact", label: "Contact Us", num: "04" },
   ];
 
   return (
@@ -58,7 +52,6 @@ export default function Navbar({
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-          
           {/* Left: Mobile Menu Button */}
           <div className="flex items-center lg:hidden">
             <button
@@ -85,7 +78,7 @@ export default function Navbar({
                 SWAZTHI
               </span>
               <span className="text-[9px] tracking-[0.35em] text-[#C5A15A] uppercase font-sans mt-1 font-medium">
-                HANDLOOMS • EST. 1974
+                HANDLOOMS • EST. 2026
               </span>
             </div>
           </button>
@@ -104,7 +97,9 @@ export default function Navbar({
                       : "text-[#F8F3E9] hover:text-[#E8D7A7] after:w-0 hover:after:w-full"
                   } after:content-[''] after:absolute after:bottom-0 after:left-0 after:h-[2px] after:bg-[#C5A15A] after:transition-all`}
                 >
-                  <span className="text-[10px] text-[#C5A15A]/70 font-sans tracking-widest">{item.num}.</span>
+                  <span className="text-[10px] text-[#C5A15A]/70 font-sans tracking-widest">
+                    {item.num}.
+                  </span>
                   <span>{item.label}</span>
                 </button>
               );
@@ -141,7 +136,6 @@ export default function Navbar({
               )}
             </button>
           </div>
-
         </div>
       </header>
 
@@ -173,15 +167,29 @@ export default function Navbar({
                   radial-gradient(ellipse at top right, rgba(197, 161, 90, 0.22) 0%, transparent 60%),
                   radial-gradient(ellipse at bottom left, rgba(84, 27, 39, 0.8) 0%, transparent 70%),
                   repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.15) 0, rgba(0, 0, 0, 0.15) 2px, transparent 2px, transparent 6px)
-                `
+                `,
               }}
             >
               {/* Subtle Gold Zari Diagonal Border Motif */}
               <div className="absolute inset-0 pointer-events-none opacity-10">
-                <svg className="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <svg
+                  className="w-full h-full"
+                  viewBox="0 0 100 100"
+                  preserveAspectRatio="none"
+                >
                   <defs>
-                    <pattern id="navDrawerZari" width="12" height="12" patternUnits="userSpaceOnUse">
-                      <path d="M 0 6 L 6 0 L 12 6 L 6 12 Z" fill="none" stroke="#C5A15A" strokeWidth="0.5" />
+                    <pattern
+                      id="navDrawerZari"
+                      width="12"
+                      height="12"
+                      patternUnits="userSpaceOnUse"
+                    >
+                      <path
+                        d="M 0 6 L 6 0 L 12 6 L 6 12 Z"
+                        fill="none"
+                        stroke="#C5A15A"
+                        strokeWidth="0.5"
+                      />
                     </pattern>
                   </defs>
                   <rect width="100%" height="100%" fill="url(#navDrawerZari)" />
@@ -225,14 +233,20 @@ export default function Navbar({
                         key={item.id}
                         onClick={() => handleNavClick(item.id)}
                         className={`text-left font-serif-elegant text-xl transition-colors cursor-pointer flex items-center justify-between py-1 ${
-                          isActive ? "text-[#C5A15A] font-bold" : "text-[#F8F3E9] hover:text-[#C5A15A]"
+                          isActive
+                            ? "text-[#C5A15A] font-bold"
+                            : "text-[#F8F3E9] hover:text-[#C5A15A]"
                         }`}
                       >
                         <span className="flex items-center gap-2">
-                          <span className="text-xs font-sans text-[#C5A15A]">{item.num}.</span>
+                          <span className="text-xs font-sans text-[#C5A15A]">
+                            {item.num}.
+                          </span>
                           <span>{item.label}</span>
                         </span>
-                        {isActive && <span className="w-2 h-2 rounded-full bg-[#C5A15A]" />}
+                        {isActive && (
+                          <span className="w-2 h-2 rounded-full bg-[#C5A15A]" />
+                        )}
                       </button>
                     );
                   })}
@@ -241,7 +255,7 @@ export default function Navbar({
                 {/* Direct Concierge WhatsApp Action */}
                 <div className="pt-8">
                   <a
-                    href="https://wa.me/919847012345?text=Hello%20Swazthi%20Atelier,%20I%20would%20like%20to%20inquire%20about%20your%20handloom%20sarees."
+                    href={whatsappEnquiryUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full py-3 bg-[#1C3B2B] hover:bg-[#254F3A] border border-emerald-500/60 rounded-xl text-emerald-200 text-xs font-sans font-bold flex items-center justify-center gap-2 transition-all shadow-lg"
@@ -259,7 +273,7 @@ export default function Navbar({
                   <Sparkles className="w-3.5 h-3.5 text-[#C5A15A]" />
                 </div>
                 <div className="text-[10px] text-[#E9DDC9]/65 font-sans">
-                  Private Appointments • concierge@swazthi.com
+                  Private appointments via WhatsApp
                 </div>
               </div>
 

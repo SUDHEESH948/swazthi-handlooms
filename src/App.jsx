@@ -1,3 +1,4 @@
+import { whatsappEnquiryUrl } from "./data/contact";
 import { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { 
@@ -231,6 +232,20 @@ export default function App() {
         onNavigatePage={handleNavigatePage}
         onSelectCollection={handleSelectCategory} 
       />
+
+      {/* FLOATING WHATSAPP BUTTON */}
+      <a
+        href={whatsappEnquiryUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat on WhatsApp"
+        title="Chat with Swazthi Handlooms on WhatsApp"
+        className="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white border-2 border-[#E8D7A7]/80 shadow-[0_8px_24px_rgba(0,0,0,0.35)] flex items-center justify-center transition-transform duration-300 hover:scale-110"
+      >
+        <svg className="w-7 h-7 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.995.543 1.785.808 2.796.808 3.183 0 5.768-2.587 5.769-5.766.001-3.182-2.585-5.77-5.769-5.772zm3.377 8.219c-.145.405-.729.743-1.018.79-.286.046-.66.068-1.071-.065-.268-.088-.616-.205-1.063-.399-1.894-.82-3.125-2.738-3.22-2.864-.095-.126-.772-1.028-.772-1.959 0-.932.488-1.391.662-1.581.174-.189.379-.237.505-.237.126 0 .252.001.363.007.118.005.275-.045.43.328.158.379.537 1.312.585 1.407.047.095.079.206.016.332-.063.126-.095.205-.189.316-.095.111-.199.248-.284.333-.095.095-.195.198-.084.388.111.19.493.813 1.057 1.316.726.646 1.338.847 1.528.942.19.095.3.079.411-.047.111-.127.474-.553.601-.743.126-.19.253-.158.426-.095.174.063 1.09.514 1.279.609.19.095.316.142.363.221.048.079.048.458-.097.863z" />
+        </svg>
+      </a>
 
       {/* SHOPPING BAG DRAWER */}
       <AnimatePresence>

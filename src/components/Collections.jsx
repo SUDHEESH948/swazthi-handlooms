@@ -10,7 +10,7 @@ const WEDDING_OCCASIONS = [
     title: "Cocktail Conversations",
     categoryKey: "Designer Sarees",
     subtitle: "Midnight Glamour & Organza",
-    image: "/occasions/occ_1.jpg",
+    image: "/occasions/cocktail-organza.jpg",
     tag: "Evening Drape",
     shape: "arch" // Palace archway
   },
@@ -19,7 +19,7 @@ const WEDDING_OCCASIONS = [
     title: "Engagement Ensemble",
     categoryKey: "Pure Silk",
     subtitle: "Regal Crimson & Pure Zari",
-    image: "/occasions/occ_2.jpg",
+    image: "/occasions/crimson-kanchipuram.jpg",
     tag: "Royal Kanchipuram",
     shape: "rectangle" // Ornate rectangular frame with vintage corner filigree
   },
@@ -28,7 +28,7 @@ const WEDDING_OCCASIONS = [
     title: "Haldi Handpicked",
     categoryKey: "Kerala Kasavu",
     subtitle: "Festive Sunlit Gold Tissue",
-    image: "/occasions/occ_3.jpg",
+    image: "/occasions/haldi-gold-tissue.jpg",
     tag: "Golden Tissue",
     shape: "arch" // Palace archway
   },
@@ -37,7 +37,7 @@ const WEDDING_OCCASIONS = [
     title: "Mehendi Muse",
     categoryKey: "Traditional Handlooms",
     subtitle: "Forest Emerald Handloom",
-    image: "/occasions/occ_4.jpg",
+    image: "/occasions/mehendi-emerald-handloom.jpg",
     tag: "Heritage Green",
     shape: "rectangle" // Ornate rectangular frame with vintage corner filigree
   },
@@ -46,7 +46,7 @@ const WEDDING_OCCASIONS = [
     title: "Reception Ready",
     categoryKey: "Designer Sarees",
     subtitle: "Blush Rosewater Zardozi",
-    image: "/occasions/occ_5.jpg",
+    image: "/occasions/reception-rosewater-zardozi.jpg",
     tag: "Bespoke Couture",
     shape: "arch" // Palace archway
   },
@@ -55,7 +55,7 @@ const WEDDING_OCCASIONS = [
     title: "Wedding Vows",
     categoryKey: "Kerala Kasavu",
     subtitle: "Pure Kasavu & Bridal Purity",
-    image: "/occasions/occ_6.jpg",
+    image: "/occasions/wedding-ivory-kasavu.jpg",
     tag: "Sacred Kasavu",
     shape: "rectangle" // Ornate rectangular frame with vintage corner filigree
   }
@@ -395,7 +395,7 @@ export default function Collections({ onSelectCollection }) {
                         <img
                           src={occasion.image}
                           alt={occasion.title}
-                          className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-108"
+                          className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-108"
                           loading="lazy"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-[#230514] via-[#230514]/25 to-transparent opacity-80 group-hover:opacity-50 transition-opacity" />

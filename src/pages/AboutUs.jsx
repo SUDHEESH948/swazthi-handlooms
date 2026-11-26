@@ -1,3 +1,4 @@
+import { contact } from "../data/contact";
 import { motion } from "framer-motion";
 import { 
   ShieldCheck, 
@@ -417,10 +418,19 @@ export default function AboutUs({ onNavigatePage }) {
               Swazthi Handlooms
             </p>
             <p className="text-sm sm:text-base text-[#E9DDC9]/85 font-sans">
-              R.R. Plaza, Opposite Sabka Restaurant,
-              <br />
-              Ring Road, Tirur, Malappuram, Kerala.
+              {contact.address}
             </p>
+            <div className="pt-2">
+              <a
+                href={contact.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#3B0C23] border border-[#C5A15A]/60 text-xs font-bold uppercase tracking-wider text-[#E8D7A7] hover:bg-[#C5A15A] hover:text-[#300C1B] transition-colors"
+              >
+                <MapPin className="w-3.5 h-3.5" />
+                <span>Open in Google Maps</span>
+              </a>
+            </div>
           </div>
 
           <div className="pt-4 border-t border-[#C5A15A]/25">
